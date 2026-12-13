@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crime Patterns & Statistical Analysis</title>
+<style>
+:root{--navy:#10233f;--blue:#2457a7;--cyan:#5bc0be;--ink:#172437;--muted:#607086;--paper:#f4f7fb;--white:#fff;--line:#dce4ee;--gold:#e8ad4b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#0d1e35,#1c477c);color:white;padding:58px 22px 48px}
+.wrap{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:bold;color:#a8d9e5}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;max-width:850px;margin:14px 0}
+header p{max-width:760px;color:#dce8f6;font-size:1.08rem}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #6683a7;border-radius:30px;padding:6px 12px;font-size:.84rem;color:#eaf3ff}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav a{color:var(--navy);text-decoration:none;white-space:nowrap;padding:8px 11px;border-radius:8px;font-size:.9rem;font-weight:bold}
+nav a:hover{background:#eaf1fa}
+main{padding:30px 18px 70px}.section{margin:0 auto 26px;max-width:1120px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 6px 20px rgba(16,35,63,.045)}
+h2{font-size:1.7rem;line-height:1.2;margin:0 0 14px;color:var(--navy)}h3{font-size:1.13rem;margin:20px 0 8px;color:#183b68}
+p{margin:9px 0 14px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.metric{background:#f3f7fc;border:1px solid #e2eaf4;padding:17px;border-radius:12px}.metric .num{font-size:1.75rem;font-weight:800;color:var(--blue);display:block}.metric small{color:var(--muted)}
+.callout{background:#edf6f8;border-left:4px solid var(--cyan);padding:14px 17px;border-radius:8px;margin:17px 0}
+.subsection{border-top:1px solid var(--line);padding-top:22px;margin-top:24px}.tag{display:inline-block;background:#eaf1fb;color:#204d89;border-radius:6px;padding:4px 9px;font-size:.76rem;font-weight:bold;letter-spacing:.4px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.93rem}th,td{padding:10px 9px;text-align:right;border-bottom:1px solid var(--line)}th{background:#f1f5fa;color:#19385f}th:first-child,td:first-child{text-align:left}
+.chartbox{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;overflow:hidden}.charttitle{font-weight:bold;color:var(--navy);margin:0 0 8px}
+svg{width:100%;height:auto;display:block}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin:6px 0 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.formula{font-family:Georgia,serif;background:#f5f7fa;border:1px solid var(--line);padding:12px 14px;border-radius:8px;overflow-x:auto}
+footer{background:#0d1e35;color:#d9e4f2;padding:30px 18px}footer a,.sources a{color:#2457a7}footer a{color:#9ed8e5}
+.small{font-size:.88rem}.sources li{margin:9px 0}.button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer}.button:hover{background:#173e7d}
+@media(max-width:600px){header{padding:42px 18px}table{font-size:.8rem}th,td{padding:8px 5px}.section{border-radius:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Engineering & Probability and Statistics • Research Project</div>
+  <h1>Using Probability and Statistical Analysis to Identify Crime Patterns and Trends</h1>
+  <p>A study of reported violent-crime rates in the United States from 2019 through 2024, using descriptive statistics, probability analysis, and regression.</p>
+  <div class="meta"><span class="pill">United States</span><span class="pill">2019–2024</span><span class="pill">FBI Uniform Crime Reporting data</span></div>
+ </div>
+</header>
+<nav><div class="wrap">
+ <a href="#overview">Overview</a><a href="#data">Data</a><a href="#sub1">1. Descriptive Statistics</a><a href="#sub2">2. Probability</a><a href="#sub3">3. Regression</a><a href="#findings">Findings</a><a href="#sources">References</a>
+</div></nav>
+<main>
+<section class="section" id="overview">
+ <span class="tag">PROJECT OVERVIEW</span>
+ <h2>Introduction</h2>
+ <p>Crime affects communities and creates challenges for law enforcement, public policy, and public safety. Statistics provide a way to organize crime information, compare rates across years, and identify patterns that may not be obvious from individual incidents.</p>
+ <p>This project examines four categories of violent crime in the United States: murder and nonnegligent manslaughter, rape, robbery, and aggravated assault. The goal is to demonstrate how statistical methods taught in an engineering probability and statistics course can be applied to a real-world criminal justice topic.</p>
+ <h3>Research question</h3>
+ <div class="callout"><strong>How can probability and statistical analysis be used to identify patterns in U.S. violent-crime rates and describe how those rates changed from 2019 to 2024?</strong></div>
+ <h3>Project objectives</h3>
+ <ul><li>Summarize the six-year crime-rate dataset using descriptive statistics.</li><li>Use probability concepts to describe the distribution of violent-crime categories.</li><li>Apply a simple linear regression model to examine the overall trend over time.</li><li>Explain what the results can and cannot tell us about crime.</li></ul>
+</section>
+
+<section class="section" id="data">
+ <span class="tag">DATA & METHOD</span><h2>Data collection and scope</h2>
+ <p>The figures on this page come from the FBI's <em>Crime in the United States, 2024</em> summary. The FBI reports estimated offense rates per 100,000 inhabitants. Rates allow comparisons that account for population size better than raw offense counts alone.</p>
+ <p>The four category rates below are the FBI's published estimates, rounded to one decimal place. The combined violent-crime rate used for the calculations is the sum of the four displayed category rates. Because the published figures are rounded, the sum may differ slightly from the FBI's separately reported total.</p>
+ <div class="grid">
+  <div class="metric"><span class="num">6 years</span><small>2019 through 2024</small></div>
+  <div class="metric"><span class="num">4 categories</span><small>FBI violent-crime categories</small></div>
+  <div class="metric"><span class="num">Per 100,000</span><small>Rate unit for every category</small></div>
+ </div>
+ <h3>Dataset: estimated offenses per 100,000 inhabitants</h3>
+ <div style="overflow-x:auto">
+ <table><thead><tr><th>Year</th><th>Murder</th><th>Rape</th><th>Robbery</th><th>Aggravated assault</th><th>Combined rate*</th></tr></thead>
+ <tbody>
+ <tr><td>2019</td><td>5.1</td><td>44.2</td><td>79.7</td><td>246.5</td><td>375.5</td></tr>
+ <tr><td>2020</td><td>6.7</td><td>40.2</td><td>71.6</td><td>273.8</td><td>392.3</td></tr>
+ <tr><td>2021</td><td>6.5</td><td>43.4</td><td>56.1</td><td>264.4</td><td>370.4</td></tr>
+ <tr><td>2022</td><td>6.6</td><td>42.8</td><td>67.2</td><td>273.0</td><td>389.6</td></tr>
+ <tr><td>2023</td><td>5.9</td><td>39.9</td><td>67.1</td><td>266.6</td><td>379.5</td></tr>
+ <tr><td>2024</td><td>5.0</td><td>37.5</td><td>60.6</td><td>256.1</td><td>359.2</td></tr>
+ </tbody></table></div>
+ <p class="small muted">*Combined rate is calculated by adding the four displayed, rounded category rates. FBI's separately published 2024 violent-crime rate is 359.1 per 100,000.</p>
+ <h3>Method and limitations</h3>
+ <p>This is a descriptive analysis of national estimates, not a study of individual offenders or victims. Reported crime data do not include every crime that occurs, because some incidents are never reported to law enforcement. Changes in reporting participation, data collection, and definitions can also affect comparisons. The FBI's 2024 report notes that its estimates are based on data submitted by participating agencies and cover approximately 95.6% of the U.S. population.</p>
+</section>
+
+<section class="section" id="sub1">
+ <span class="tag">REQUIRED STATISTICAL SUBSECTION 1</span>
+ <h2>1. Descriptive Statistics</h2>
+ <p>Descriptive statistics summarize a dataset and make it easier to understand its center and variation. For this section, the combined violent-crime rate for each year is used: 375.5, 392.3, 370.4, 389.6, 379.5, and 359.2 offenses per 100,000 people.</p>
+ <div class="chartbox"><p class="charttitle">Combined violent-crime category rate by year</p><svg id="trendBars" viewBox="0 0 720 300" role="img" aria-label="Bar chart of combined violent crime rates from 2019 to 2024"></svg></div>
+ <h3>Calculated measures</h3>
+ <div style="overflow-x:auto"><table><thead><tr><th>Measure</th><th>Result</th><th>Meaning</th></tr></thead><tbody>
+ <tr><td>Mean</td><td>377.75</td><td>Average annual combined rate</td></tr>
+ <tr><td>Median</td><td>377.50</td><td>Middle value after sorting the six rates</td></tr>
+ <tr><td>Range</td><td>33.10</td><td>392.30 minus 359.20</td></tr>
+ <tr><td>Sample variance</td><td>151.675</td><td>Squared measure of sample spread</td></tr>
+ <tr><td>Sample standard deviation</td><td>12.32</td><td>Typical distance from the mean, approximately</td></tr>
+ </tbody></table></div>
+ <h3>Example calculations</h3>
+ <p><strong>Mean:</strong> Add the six annual rates and divide by six.</p><div class="formula">(375.5 + 392.3 + 370.4 + 389.6 + 379.5 + 359.2) ÷ 6 = 377.75</div>
+ <p><strong>Range:</strong> Subtract the lowest value from the highest value.</p><div class="formula">392.3 − 359.2 = 33.1</div>
+ <p><strong>Sample standard deviation:</strong> Find the squared distance of each value from the mean, add those values, divide by n − 1, and take the square root. The result is approximately 12.32.</p>
+ <div class="callout"><strong>Interpretation:</strong> The average combined rate across the six years was about 377.75 per 100,000 people. The annual values varied by 33.1 points from their highest to lowest value. These measures summarize the period but do not explain why rates changed.</div>
+</section>
+
+<section class="section" id="sub2">
+ <span class="tag">REQUIRED STATISTICAL SUBSECTION 2</span>
+ <h2>2. Probability Distributions and Probability Analysis</h2>
+ <p>Probability describes how likely an outcome is. In this project, the 2024 category rates can be used to estimate each category's share of the combined rate represented by the four categories. This is a conditional distribution across the four listed categories, not the probability that a randomly selected person will become a crime victim.</p>
+ <h3>2024 category shares</h3>
+ <div class="chartbox"><p class="charttitle">Share of the combined 2024 category rate</p><svg id="probChart" viewBox="0 0 720 310" role="img" aria-label="Horizontal bar chart of violent crime category shares in 2024"></svg>
+ <div class="legend"><span><i class="dot" style="background:#2457a7"></i>Murder</span><span><i class="dot" style="background:#5bc0be"></i>Rape</span><span><i class="dot" style="background:#e8ad4b"></i>Robbery</span><span><i class="dot" style="background:#6c83a7"></i>Aggravated assault</span></div></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>2024 rate</th><th>Share of combined rate</th></tr></thead><tbody>
+ <tr><td>Murder</td><td>5.0</td><td>1.39%</td></tr><tr><td>Rape</td><td>37.5</td><td>10.44%</td></tr><tr><td>Robbery</td><td>60.6</td><td>16.87%</td></tr><tr><td>Aggravated assault</td><td>256.1</td><td>71.30%</td></tr>
+ </tbody></table></div>
+ <h3>Probability example</h3>
+ <p>If one category-rate unit is selected at random from the combined 2024 rate, the estimated share associated with aggravated assault is:</p>
+ <div class="formula">P(Aggravated assault) = 256.1 ÷ 359.2 ≈ 0.713 = 71.3%</div>
+ <p>Using the same method, the estimated share for robbery is:</p>
+ <div class="formula">P(Robbery) = 60.6 ÷ 359.2 ≈ 0.169 = 16.9%</div>
+ <div class="callout"><strong>Interpretation:</strong> Aggravated assault represents the largest share of the combined 2024 rate among the four categories. This calculation describes the composition of the rate estimates. It should not be interpreted as an individual's personal risk or as the chance that a crime will occur in a particular place or time.</div>
+ <h3>How this connects to probability distributions</h3>
+ <p>The four category shares form a discrete probability distribution for the purpose of this simplified comparison. Each category is an outcome, and its share is the assigned probability. The shares total approximately 100%, with small differences possible because the source rates are rounded.</p>
+</section>
+
+<section class="section" id="sub3">
+ <span class="tag">REQUIRED STATISTICAL SUBSECTION 3</span>
+ <h2>3. Regression Analysis</h2>
+ <p>Regression analysis examines the relationship between a variable and time. A simple linear regression was applied to the six annual combined rates, using year number as the independent variable and the combined violent-crime rate as the dependent variable.</p>
+ <h3>Regression model</h3>
+ <div class="formula">ŷ = 384.94 − 2.88x</div>
+ <p>Here, x = 0 represents 2019, x = 1 represents 2020, and so on through x = 5 for 2024. The slope is approximately −2.88, meaning the fitted line decreases by about 2.88 rate points per 100,000 people per year over this six-year period.</p>
+ <div class="chartbox"><p class="charttitle">Observed combined rates and fitted linear trend</p><svg id="regChart" viewBox="0 0 720 330" role="img" aria-label="Line chart showing observed violent crime rates and linear regression trend"></svg>
+ <div class="legend"><span><i class="dot" style="background:#2457a7"></i>Observed rate</span><span><i class="dot" style="background:#e8ad4b"></i>Linear regression line</span></div></div>
+ <div class="grid">
+  <div class="metric"><span class="num">−2.88</span><small>Estimated slope per year</small></div>
+  <div class="metric"><span class="num">0.19</span><small>R-squared (approximately)</small></div>
+ </div>
+ <h3>Interpretation</h3>
+ <p>The negative slope indicates that the fitted line trends downward over the period. However, the R-squared value is approximately 0.19, meaning the straight-line model accounts for only about 19% of the variation in the six observed annual values. The data fluctuate rather than follow a consistent straight-line pattern.</p>
+ <p>For that reason, this regression should be treated as a simple summary of the six-year trend, not as a reliable forecasting tool. More years of data and additional explanatory variables would be needed for a stronger predictive model.</p>
+</section>
+
+<section class="section" id="findings">
+ <span class="tag">CONCLUSION</span><h2>Results and key findings</h2>
+ <ol>
+  <li>The average combined rate across the six years was 377.75 offenses per 100,000 people.</li>
+  <li>The combined rate was highest in the dataset in 2020 at 392.3 and lowest in 2024 at 359.2.</li>
+  <li>Aggravated assault made up approximately 71.3% of the combined 2024 category rate, the largest share among the four categories.</li>
+  <li>The regression line had a negative slope, but its low R-squared value shows that a straight line does not explain most of the year-to-year variation.</li>
+ </ol>
+ <h3>Final conclusion</h3>
+ <p>This project demonstrates how engineering probability and statistics can be applied to criminal justice. Descriptive statistics summarized the data, probability analysis compared the relative shares of crime categories, and regression analysis examined changes over time. Together, these methods provide useful ways to organize and interpret crime information.</p>
+ <p>The results also show why statistical findings need to be interpreted carefully. The data describe reported and estimated crime rates, not every crime that occurred. The analysis identifies patterns but does not establish the causes of those patterns. Statistics can support informed discussions and decisions, but they should be combined with additional research and local context.</p>
+</section>
+
+<section class="section sources" id="sources">
+ <span class="tag">REFERENCES</span><h2>Sources</h2>
+ <ol>
+  <li>Federal Bureau of Investigation. (2025). <em>Reported Crimes in the Nation, 2024: Quick Stats.</em> U.S. Department of Justice. <a href="https://cde.ucr.cjis.gov/LATEST/resources/reports/Reported%20Crimes%20in%20the%20Nation%20Quick%20Stats.pdf" target="_blank" rel="noopener">Open FBI Quick Stats report</a>.</li>
+  <li>Federal Bureau of Investigation. (2025). <em>UCR Summary of Reported Crimes in the Nation, 2024</em>, Figure 14: 20-Year Violent Crime Offense Rates, Estimates, 2005–2024. <a href="https://cde.ucr.cjis.gov/LATEST/resources/reports/UCR%20Summary%20of%20Reported%20Crimes%20in%20the%20Nation%202024.pdf" target="_blank" rel="noopener">Open FBI summary report</a>.</li>
+  <li>Federal Bureau of Investigation. <em>Crime Data Explorer.</em> <a href="https://cde.ucr.cjis.gov/" target="_blank" rel="noopener">https://cde.ucr.cjis.gov/</a>.</li>
+  <li>Federal Bureau of Investigation. (2025, August 5). <em>FBI Releases 2024 Reported Crimes in the Nation Statistics.</em> <a href="https://www.fbi.gov/news/press-releases/fbi-releases-2024-reported-crimes-in-the-nation-statistics" target="_blank" rel="noopener">Open FBI press release</a>.</li>
+ </ol>
+ <p class="small muted">All calculations on this page are based on the rounded category rates shown in the dataset table. Values may differ slightly from calculations using unrounded source data.</p>
+</section>
+</main>
+<footer><div class="wrap"><strong>Crime Patterns & Statistical Analysis</strong><p class="small">Engineering and Probability & Statistics • Academic research project</p><p class="small">This webpage is an educational analysis of publicly available FBI statistics. It is not an official FBI publication.</p></div></footer>
+<script>
+const years=[2019,2020,2021,2022,2023,2024];
+const rates=[375.5,392.3,370.4,389.6,379.5,359.2];
+function svgEl(tag,attrs,parent,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
+function drawBars(){
+ const s=document.getElementById('trendBars'), W=720,H=300,L=55,R=18,T=18,B=45, max=420, plot=H-T-B;
+ [0,100,200,300,400].forEach(v=>{let y=T+plot-(v/max)*plot;svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#dce4ee'},s);svgEl('text',{x:L-9,y:y+4,'text-anchor':'end',fill:'#607086','font-size':12},s,v)});
+ rates.forEach((v,i)=>{let bw=58,x=L+25+i*100,y=T+plot-(v/max)*plot;svgEl('rect',{x,y,width:bw,height:T+plot-y,rx:5,fill:'#2457a7'},s);svgEl('text',{x:x+bw/2,y:y-8,'text-anchor':'middle',fill:'#172437','font-size':12,'font-weight':'bold'},s,v.toFixed(1));svgEl('text',{x:x+bw/2,y:H-15,'text-anchor':'middle',fill:'#607086','font-size':13},s,years[i])});
+}
+function drawProbability(){
+ const s=document.getElementById('probChart'),items=[['Murder',1.39,'#2457a7'],['Rape',10.44,'#5bc0be'],['Robbery',16.87,'#e8ad4b'],['Aggravated assault',71.30,'#6c83a7']],L=175,barW=450;
+ items.forEach((it,i)=>{let y=30+i*68;svgEl('text',{x:L-12,y:y+21,'text-anchor':'end',fill:'#172437','font-size':14},s,it[0]);svgEl('rect',{x:L,y,width:barW,height:27,rx:5,fill:'#edf1f6'},s);svgEl('rect',{x:L,y,width:barW*it[1]/100,height:27,rx:5,fill:it[2]},s);svgEl('text',{x:L+barW+10,y:y+19,fill:'#172437','font-size':13,'font-weight':'bold'},s,it[1].toFixed(2)+'%')});
+}
+function drawRegression(){
+ const s=document.getElementById('regChart'),W=720,H=330,L=58,R=22,T=22,B=48,min=340,max=410,plotW=W-L-R,plotH=H-T-B;
+ const y=v=>T+(max-v)/(max-min)*plotH,x=i=>L+i*plotW/5;
+ [340,360,380,400].forEach(v=>{let yy=y(v);svgEl('line',{x1:L,y1:yy,x2:W-R,y2:yy,stroke:'#dce4ee'},s);svgEl('text',{x:L-10,y:yy+4,'text-anchor':'end',fill:'#607086','font-size':12},s,v)});
+ years.forEach((yr,i)=>svgEl('text',{x:x(i),y:H-16,'text-anchor':'middle',fill:'#607086','font-size':13},s,yr));
+ const pred=[384.9429,382.0657,379.1886,376.3114,373.4343,370.5571];
+ let obsPts=rates.map((v,i)=>x(i)+','+y(v)).join(' '),regPts=pred.map((v,i)=>x(i)+','+y(v)).join(' ');
+ svgEl('polyline',{points:regPts,fill:'none',stroke:'#e8ad4b','stroke-width':4,'stroke-dasharray':'8 6'},s);
+ svgEl('polyline',{points:obsPts,fill:'none',stroke:'#2457a7','stroke-width':3},s);
+ rates.forEach((v,i)=>{svgEl('circle',{cx:x(i),cy:y(v),r:6,fill:'#2457a7',stroke:'#fff','stroke-width':2},s);svgEl('text',{x:x(i),y:y(v)-12,'text-anchor':'middle',fill:'#172437','font-size':11,'font-weight':'bold'},s,v.toFixed(1))});
+}
+drawBars();drawProbability();drawRegression();
+</script>
+</body>
+</html>
